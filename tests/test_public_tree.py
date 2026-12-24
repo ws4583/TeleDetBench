@@ -1,8 +1,28 @@
+import os
 from pathlib import Path
 import re
 import unittest
 
-from teledet.data import asset_root
+from teledet import data
+
+
+SOURCE_OUTPUTS = {".git", ".venv", "build", "dist", "runs", ".pytest_cache"}
+INSTALLER_RECORDS = {"direct_url.json", "RECORD", "INSTALLER"}
+
+
+def public_roots():
+    checkout = Path(__file__).resolve().parents[1]
+    assets = data.asset_root()
+    package = Path(data.__file__).resolve().parent
+    if (checkout / "src/teledet").is_dir() and checkout != assets:
+        yield checkout, "source"
+    if assets == package / "assets":
+        yield package, "package"
+        for metadata in sorted(package.parent.glob("teledetbench-*.dist-info")):
+            if metadata.is_dir():
+                yield metadata, "metadata"
+    else:
+        yield assets, "source"
 
 
 class PublicTreeTests(unittest.TestCase):
@@ -31,23 +51,19 @@ class PublicTreeTests(unittest.TestCase):
         self.scan_tree(forbidden)
 
     def scan_tree(self, forbidden):
-        test_root = Path(__file__).resolve().parents[1]
-        assets = asset_root()
-        installed_root = assets.parent.parent if assets.name == "assets" else None
-        roots = {test_root, installed_root or assets}
         matches = []
-        for root in roots:
-            for path in sorted(root.rglob("*")):
-                relative = path.relative_to(root)
-                if (not path.is_file() or any(part in {".git", ".venv", "build", "dist", "runs",
-                                                       "__pycache__", ".pytest_cache"} or part.endswith(".egg-info")
-                                              for part in relative.parts)):
-                    continue
-                # A local installer records the wheel's source path here.
-                if (root == installed_root and len(relative.parts) == 2
-                        and path.parent.name.endswith(".dist-info") and path.name == "direct_url.json"):
-                    continue
-                for text in (str(relative), path.read_text(encoding="utf-8")):
-                    if match := forbidden.search(text):
-                        matches.append((str(relative), match[0]))
+        for root, kind in public_roots():
+            source = kind == "source"
+            base = root if source else root.parent
+            for directory, dirs, files in os.walk(root):
+                dirs[:] = sorted(name for name in dirs if name != "__pycache__"
+                                 and not (source and (name in SOURCE_OUTPUTS or name.endswith(".egg-info"))))
+                for name in sorted(files):
+                    path = Path(directory) / name
+                    if kind == "metadata" and path.parent == root and name in INSTALLER_RECORDS:
+                        continue
+                    relative = path.relative_to(base).as_posix()
+                    for content in (relative, path.read_text(encoding="utf-8")):
+                        if match := forbidden.search(content):
+                            matches.append((relative, match[0]))
         self.assertEqual(matches, [])
