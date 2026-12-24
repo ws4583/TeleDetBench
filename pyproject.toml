@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teledetbench"
+version = "0.1.0"
+description = "Telemetry verdict benchmark with the full CESNET suite and aggregate CESNET and GÉANT results"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "TeleDetBench authors"}]
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE", "data/cesnet/LICENSE"]
+dependencies = []
+
+[project.scripts]
+teledet = "teledet.cli:main"
+
+[project.optional-dependencies]
+dev = ["build"]
+
+[tool.setuptools]
+packages = ["teledet", "teledet.assets"]
+package-dir = {teledet = "src/teledet", "teledet.assets" = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"teledet.assets" = ["data/*/*", "configs/*.json", "reference/*.csv", "reference/*.md", "reference/paper/*.csv", "reference/paper/*.md"]

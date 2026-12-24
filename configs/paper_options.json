@@ -1,0 +1,502 @@
+{
+  "compatible_fields": {
+    "frequency_penalty": "frequency_penalty",
+    "logprobs": "logprobs (where supported)",
+    "num_predict": "max_tokens (max_completion_tokens on endpoints that require it)",
+    "presence_penalty": "presence_penalty",
+    "seed": "seed (where supported)",
+    "stop": "stop (where supported)",
+    "stream": "stream",
+    "temperature": "temperature",
+    "think": "reasoning_effort=low for the low setting where supported; no portable equivalent to disable thinking or reproduce model templates",
+    "top_logprobs": "top_logprobs (where supported)",
+    "top_p": "top_p",
+    "wall_time_seconds": "client timeout; no request field"
+  },
+  "default_profile": "gemma4-12b-n",
+  "ollama_native_without_portable_equivalent": [
+    "num_ctx",
+    "num_gpu",
+    "top_k",
+    "min_p",
+    "repeat_last_n",
+    "repeat_penalty",
+    "typical_p",
+    "draft_num_predict",
+    "keep_alive",
+    "shift",
+    "truncate",
+    "cache_type_k",
+    "cache_type_v",
+    "spec_type"
+  ],
+  "openai_profile_note": "Profiles use non-streaming responses by default. Ollama profiles retain the original streaming and log-probability settings. Server templates are specific to the model and runtime.",
+  "profiles": {
+    "gemma4-12b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "draft_num_predict": 0,
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0",
+        "spec_type": "none"
+      },
+      "wall_time_seconds": 3269
+    },
+    "gemma4-26b-a4b": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 2409
+    },
+    "gemma4-31b": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "draft_num_predict": 0,
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0",
+        "spec_type": "none"
+      },
+      "wall_time_seconds": 7924
+    },
+    "gpt-oss-20b-low": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 77824,
+          "num_gpu": 999,
+          "num_predict": 73728,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": "low",
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_completion_tokens": 73728,
+        "presence_penalty": 0.0,
+        "reasoning_effort": "low",
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 4213
+    },
+    "llama31-8b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [
+            "<|start_header_id|>",
+            "<|end_header_id|>",
+            "<|eot_id|>"
+          ],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": null,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "stop": [
+          "<|start_header_id|>",
+          "<|end_header_id|>",
+          "<|eot_id|>"
+        ],
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 4129
+    },
+    "llama32-3b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [
+            "<|start_header_id|>",
+            "<|end_header_id|>",
+            "<|eot_id|>"
+          ],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": null,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "stop": [
+          "<|start_header_id|>",
+          "<|end_header_id|>",
+          "<|eot_id|>"
+        ],
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 2598
+    },
+    "qwen35-2b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 1227
+    },
+    "qwen35-4b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 1878
+    },
+    "qwen35-9b-n": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 2356
+    },
+    "qwen36-35b-a3b": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 2009
+    },
+    "qwen38-27b": {
+      "ollama": {
+        "keep_alive": "30m",
+        "logprobs": true,
+        "options": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_ctx": 69632,
+          "num_gpu": 999,
+          "num_predict": 65536,
+          "presence_penalty": 0.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "seed": 20261022,
+          "stop": [],
+          "temperature": 0,
+          "top_k": 1,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "shift": false,
+        "stream": true,
+        "think": false,
+        "top_logprobs": 0,
+        "truncate": false
+      },
+      "openai": {
+        "frequency_penalty": 0.0,
+        "max_tokens": 65536,
+        "presence_penalty": 0.0,
+        "seed": 20261022,
+        "temperature": 0,
+        "top_p": 1.0
+      },
+      "server_settings": {
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      },
+      "wall_time_seconds": 5797
+    }
+  },
+  "runtime": {
+    "ollama_version": "0.32.15"
+  }
+}

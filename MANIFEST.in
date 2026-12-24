@@ -1,0 +1,3 @@
+include CITATION.cff
+include docs/*.md
+include tests/*.py tests/fixtures/*.jsonl tests/fixtures/README.md

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite TeleDetBench when using this benchmark."
+title: "TeleDetBench"
+abstract: "The full CESNET suite (1,152 items, 576 pairs, 2,304 requests) and aggregate results for CESNET and GÉANT."
+authors:
+  - name: "TeleDetBench authors"
+version: "0.1.0"
+type: software

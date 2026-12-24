@@ -1,0 +1,3 @@
+suite,pairs,acquire_strong,use_llm,weak_llm,strong_llm,auto_U,checker_unresolved,item_proof_failures
+cesnet,576,372,429,204,225,147,0,0
+geant,252,200,106,52,54,146,0,0
